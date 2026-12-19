@@ -6,7 +6,9 @@
   pkgs,
   inputs,
   ...
-}: {
+}: let
+  nyanovim = inputs.nyanovim.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -88,6 +90,9 @@
     ];
     packages = with pkgs; [
       kdePackages.kate
+      gitu
+      marktext
+      xournalpp
       # thunderbird
     ];
   };
@@ -108,6 +113,7 @@
         email = "boss160250@gmail.com";
       };
       init.defaultBranch = "main";
+      core.editor = "nyanovim";
     };
   };
 
@@ -119,10 +125,13 @@
   environment.systemPackages = with pkgs; [
     #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
-    inputs.nyanovim.packages.${pkgs.stdenv.hostPlatform.system}.default
+    nyanovim
   ];
 
-  environment.variables.EDITOR = "inputs.nyanovim.packages.${pkgs.stdenv.hostPlatform.system}.default";
+  environment.sessionVariables = {
+    EDITOR = "nyanovim";
+    VISUAL = "nyanovim";
+  };
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
