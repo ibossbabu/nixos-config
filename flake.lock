@@ -51,8 +51,8 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797665263,
-        "narHash": "sha256-XjgmPllGfKohvAakIRGf6H/bdXRzEQwrcgY+b9SzQCY=",
+        "lastModified": 1797872374,
+        "narHash": "sha256-hAJXpPleS7mx9l3zhF5D8/VPRO2DoxIn6MFV8im0uyk=",
         "path": "/home/sak/nixpack/neovim",
         "type": "path"
       },

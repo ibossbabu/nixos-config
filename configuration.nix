@@ -91,7 +91,6 @@ in {
     packages = with pkgs; [
       kdePackages.kate
       gitu
-      marktext
       xournalpp
       # thunderbird
     ];
